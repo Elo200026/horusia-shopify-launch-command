@@ -1,0 +1,5 @@
+- [ ] Import the canonical 16-phase, 104-task, 10-day HORUSIA Shopify plan.
+- [ ] Build the Arabic right-to-left dashboard, Gantt schedule, task review, and owner approvals.
+- [ ] Add review surfaces for the five AI/automation tracks and their run outputs.
+- [ ] Persist project state in Lovable Cloud and protect owner actions with authentication.
+- [ ] Verify task, approval, and agent-review flows in the running app.
