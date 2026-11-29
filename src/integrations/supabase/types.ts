@@ -14,16 +14,134 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      horusia_agent_runs: {
+        Row: {
+          created_at: string
+          created_by: string
+          error_message: string | null
+          id: string
+          input_context: string
+          model: string
+          result: Json | null
+          review_status: string
+          status: string
+          updated_at: string
+          workflow_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          error_message?: string | null
+          id?: string
+          input_context?: string
+          model?: string
+          result?: Json | null
+          review_status?: string
+          status?: string
+          updated_at?: string
+          workflow_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          error_message?: string | null
+          id?: string
+          input_context?: string
+          model?: string
+          result?: Json | null
+          review_status?: string
+          status?: string
+          updated_at?: string
+          workflow_id?: string
+        }
+        Relationships: []
+      }
+      horusia_phase_gates: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          decision_note: string
+          phase_id: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          decision_note?: string
+          phase_id: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          decision_note?: string
+          phase_id?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      horusia_task_states: {
+        Row: {
+          note: string
+          phase_id: number
+          status: string
+          task_id: string
+          updated_at: string
+        }
+        Insert: {
+          note?: string
+          phase_id: number
+          status?: string
+          task_id: string
+          updated_at?: string
+        }
+        Update: {
+          note?: string
+          phase_id?: number
+          status?: string
+          task_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "horusia_task_states_phase_id_fkey"
+            columns: ["phase_id"]
+            isOneToOne: false
+            referencedRelation: "horusia_phase_gates"
+            referencedColumns: ["phase_id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_horusia_owner: { Args: never; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +268,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner"],
+    },
   },
 } as const
