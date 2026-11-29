@@ -2,4 +2,6 @@
 - [ ] Build the Arabic right-to-left dashboard, Gantt schedule, task review, and owner approvals.
 - [ ] Add review surfaces for the five AI/automation tracks and their run outputs.
 - [ ] Persist project state in Lovable Cloud and protect owner actions with authentication.
+- [ ] Add owner approval callbacks through Telegram, with the owner as the only accepted sender.
+- [ ] Connect n8n workflows (blocked because the workspace connection was declined).
 - [ ] Verify task, approval, and agent-review flows in the running app.
