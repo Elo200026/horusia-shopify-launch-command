@@ -6,4 +6,4 @@
 - [x] Persist project state in Lovable Cloud and protect owner actions with authentication.
 - [ ] Add owner approval callbacks through Telegram (blocked because the connection was declined).
 - [ ] Connect n8n workflows (blocked because the workspace connection was declined).
-- [ ] Verify task, approval, and agent-review flows in the running app (blocked: no matching owner account exists for this preview session).
+- [ ] Verify task, approval, and agent-review flows in the running app (not exercised in this security-only request; no task or review records were changed).
