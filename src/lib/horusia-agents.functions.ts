@@ -100,9 +100,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isGitHubTreeEntry(value: unknown): value is GitHubTreeEntry {
   return (
     isRecord(value) &&
-    typeof value.path === "string" &&
-    typeof value.sha === "string" &&
-    typeof value.type === "string"
+    typeof value["path"] === "string" &&
+    typeof value["sha"] === "string" &&
+    typeof value["type"] === "string"
   );
 }
 
@@ -142,20 +142,20 @@ async function readGitHubRepository(
   if (!owner || !repo) throw new Error("github_repo_format");
 
   const repoInfo = await githubRequest(`repos/${owner}/${repo}`, projectKey, connectionKey);
-  if (!isRecord(repoInfo) || typeof repoInfo.default_branch !== "string") {
+  if (!isRecord(repoInfo) || typeof repoInfo["default_branch"] !== "string") {
     throw new Error("github_repo_unavailable");
   }
-  const defaultBranch = repoInfo.default_branch;
+  const defaultBranch = repoInfo["default_branch"];
   const treeData = await githubRequest(
     `repos/${owner}/${repo}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`,
     projectKey,
     connectionKey,
   );
-  if (!isRecord(treeData) || !Array.isArray(treeData.tree)) {
+  if (!isRecord(treeData) || !Array.isArray(treeData["tree"])) {
     throw new Error("github_tree_unavailable");
   }
 
-  const candidates = treeData.tree
+  const candidates = treeData["tree"]
     .filter(isGitHubTreeEntry)
     .filter((entry) => {
       const path = entry.path.toLowerCase();
@@ -172,9 +172,9 @@ async function readGitHubRepository(
       projectKey,
       connectionKey,
     );
-    if (!isRecord(blob) || blob.encoding !== "base64" || typeof blob.content !== "string") continue;
-    if (blob.content.length > 22_000) continue;
-    const content = decodeBase64(blob.content).slice(0, 12_000);
+    if (!isRecord(blob) || blob["encoding"] !== "base64" || typeof blob["content"] !== "string") continue;
+    if (blob["content"].length > 22_000) continue;
+    const content = decodeBase64(blob["content"]).slice(0, 12_000);
     samples.push(`FILE ${entry.path}\n${content}`);
   }
 

@@ -1,7 +1,7 @@
-- [ ] Import the canonical 16-phase, 104-task, 10-day HORUSIA Shopify plan.
-- [ ] Build the Arabic right-to-left dashboard, Gantt schedule, task review, and owner approvals.
-- [ ] Add review surfaces for the five AI/automation tracks and their run outputs.
-- [ ] Persist project state in Lovable Cloud and protect owner actions with authentication.
+- [x] Import the canonical 16-phase, 104-task, 10-day HORUSIA Shopify plan.
+- [x] Build the Arabic right-to-left dashboard, Gantt schedule, task review, and owner approvals.
+- [x] Add review surfaces for the five AI/automation tracks and their run outputs.
+- [x] Persist project state in Lovable Cloud and protect owner actions with authentication.
 - [ ] Add owner approval callbacks through Telegram (blocked because the connection was declined).
 - [ ] Connect n8n workflows (blocked because the workspace connection was declined).
-- [ ] Verify task, approval, and agent-review flows in the running app.
+- [ ] Verify task, approval, and agent-review flows in the running app (blocked: no matching owner account exists for this preview session).

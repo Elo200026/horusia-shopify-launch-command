@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { HorusiaApp } from "@/components/horusia-app";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "HORUSIA | خطة الانتقال إلى Shopify" },
+      { name: "description", content: "لوحة إدارة خطة انتقال وإطلاق متجر HORUSIA إلى Shopify." },
+      { property: "og:title", content: "HORUSIA | خطة الانتقال إلى Shopify" },
+      { property: "og:description", content: "لوحة إدارة المراحل والمهام والاعتمادات ومسارات الأتمتة لمتجر HORUSIA." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: HorusiaApp,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Activity,
@@ -481,7 +481,9 @@ function HorusiaWorkspace({ email, onSignOut }: { email: string; onSignOut: () =
     setLoading(false);
   }, []);
 
-  useStateEffect(loadWorkspace);
+  useEffect(() => {
+    void loadWorkspace();
+  }, [loadWorkspace]);
 
   const taskStateById = useMemo(() => new Map(taskStates.map((state) => [state.task_id, state])), [taskStates]);
   const gateByPhase = useMemo(() => new Map(phaseGates.map((gate) => [gate.phase_id, gate])), [phaseGates]);
@@ -803,14 +805,6 @@ function HorusiaWorkspace({ email, onSignOut }: { email: string; onSignOut: () =
       />
     </div>
   );
-}
-
-function useStateEffect(effect: () => void | (() => void)) {
-  // Kept as a small hook so the workspace load remains explicit at first render.
-  useMemo(() => {
-    effect();
-    return undefined;
-  }, [effect]);
 }
 
 function ConnectionPill({
