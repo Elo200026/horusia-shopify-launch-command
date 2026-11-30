@@ -8,6 +8,13 @@
       "when": 1795987689691,
       "tag": "0000_horusia_project_control",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795999437533,
+      "tag": "0001_fix_horusia_owner_signup_trigger",
+      "breakpoints": true
     }
   ]
 }

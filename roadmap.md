@@ -1,3 +1,4 @@
+- [ ] Fix the owner role-assignment trigger causing email signup and login requests to fail.
 - [x] Import the canonical 16-phase, 104-task, 10-day HORUSIA Shopify plan.
 - [x] Build the Arabic right-to-left dashboard, Gantt schedule, task review, and owner approvals.
 - [x] Add review surfaces for the five AI/automation tracks and their run outputs.
