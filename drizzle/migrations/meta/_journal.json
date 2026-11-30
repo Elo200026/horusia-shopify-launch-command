@@ -15,6 +15,13 @@
       "when": 1795999437533,
       "tag": "0001_fix_horusia_owner_signup_trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795999875099,
+      "tag": "0002_require_verified_owner_signup",
+      "breakpoints": true
     }
   ]
 }
