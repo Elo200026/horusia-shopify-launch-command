@@ -631,6 +631,49 @@ export type Database = {
         }
         Relationships: []
       }
+      project_categories: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          name: string
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          name?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_categories_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_categories_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       project_connectors: {
         Row: {
           auth_type: string
@@ -929,6 +972,7 @@ export type Database = {
         Row: {
           baseline_end_date: string | null
           baseline_start_date: string | null
+          category_id: string | null
           created_at: string
           created_by: string
           current_end_date: string | null
@@ -946,6 +990,7 @@ export type Database = {
         Insert: {
           baseline_end_date?: string | null
           baseline_start_date?: string | null
+          category_id?: string | null
           created_at?: string
           created_by: string
           current_end_date?: string | null
@@ -962,6 +1007,7 @@ export type Database = {
         Update: {
           baseline_end_date?: string | null
           baseline_start_date?: string | null
+          category_id?: string | null
           created_at?: string
           created_by?: string
           current_end_date?: string | null
@@ -976,6 +1022,13 @@ export type Database = {
           workspace_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "projects_category_same_workspace_fk"
+            columns: ["category_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "project_categories"
+            referencedColumns: ["id", "workspace_id"]
+          },
           {
             foreignKeyName: "projects_created_by_fkey"
             columns: ["created_by"]
@@ -1263,6 +1316,10 @@ export type Database = {
       is_workspace_member: {
         Args: { p_user_id?: string; p_workspace_id: string }
         Returns: boolean
+      }
+      transfer_workspace_manager: {
+        Args: { p_new_manager_user_id: string; p_workspace_id: string }
+        Returns: undefined
       }
     }
     Enums: {
