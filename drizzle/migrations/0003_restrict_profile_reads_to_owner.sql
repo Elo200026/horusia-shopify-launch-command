@@ -1,0 +1,1 @@
+ALTER POLICY "profiles_select_auth" ON public.profiles USING ((select auth.uid()) = id);

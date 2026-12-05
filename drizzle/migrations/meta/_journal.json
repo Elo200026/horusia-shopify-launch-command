@@ -22,6 +22,13 @@
       "when": 1795999875099,
       "tag": "0002_require_verified_owner_signup",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796433803504,
+      "tag": "0003_restrict_profile_reads_to_owner",
+      "breakpoints": true
     }
   ]
 }
