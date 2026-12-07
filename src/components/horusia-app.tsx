@@ -70,6 +70,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { ProjectGantt } from "@/components/project-gantt";
 
 type ViewId = "overview" | "timeline" | "tasks" | "agents" | "approvals";
 type GateStatus = PhaseGateState["status"];
@@ -120,8 +121,6 @@ const severityClasses = {
   info: "border-chart-1/30 bg-chart-1/10 text-foreground",
 } as const;
 
-const phaseColors = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5"];
-
 function parseTaskStatus(value: string): HorusiaTaskStatus {
   if (value === "in_progress" || value === "done" || value === "blocked") return value;
   return "todo";
@@ -164,21 +163,6 @@ function parseAgentRuns(
       error_message: row.error_message,
       created_at: row.created_at,
     };
-  });
-}
-
-function dateLabel(date: Date) {
-  return new Intl.DateTimeFormat("ar-EG", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(date);
-}
-
-function getLaunchDays() {
-  return Array.from({ length: 10 }, (_, index) => {
-    const date = new Date(Date.UTC(2026, 10, 28 + index));
-    return { key: date.toISOString().slice(0, 10), label: dateLabel(date), date };
   });
 }
 
@@ -721,11 +705,7 @@ function HorusiaWorkspace({ email, onSignOut }: { email: string; onSignOut: () =
                   />
                 ) : null}
                 {view === "timeline" ? (
-                  <TimelineView
-                    taskStates={taskStates}
-                    phaseGates={phaseGates}
-                    onOpenGate={setSelectedGatePhase}
-                  />
+                  <ProjectGantt />
                 ) : null}
                 {view === "tasks" ? (
                   <TasksView
@@ -1073,113 +1053,6 @@ function OperationsStrip({ onNavigate }: { onNavigate: (view: ViewId) => void })
         </Button>
       </div>
     </section>
-  );
-}
-
-function TimelineView({
-  taskStates,
-  phaseGates,
-  onOpenGate,
-}: {
-  taskStates: TaskState[];
-  phaseGates: PhaseGateState[];
-  onOpenGate: (phase: HorusiaPhase) => void;
-}) {
-  const days = getLaunchDays();
-  const currentDate = new Date().toISOString().slice(0, 10);
-
-  return (
-    <div className="space-y-6">
-      <SectionHeading
-        eyebrow="28 نوفمبر — 7 ديسمبر 2026"
-        title="مخطط جانت"
-        description="تسلسل المراحل واعتمادياتها خلال نافذة الإطلاق ذات الأيام العشرة."
-        action={
-          <Badge variant="outline" className="border-chart-1/30 bg-chart-1/10 text-foreground">
-            <CalendarDays className="ml-1 size-3.5" aria-hidden="true" />
-            10 أيام
-          </Badge>
-        }
-      />
-
-      <div className="overflow-hidden rounded-md border border-border bg-card">
-        <div className="grid grid-cols-[minmax(220px,0.9fr)_minmax(0,1.7fr)] gap-4 border-b border-border bg-muted/50 px-4 py-3">
-          <div className="text-xs font-medium text-muted-foreground">المرحلة / الاعتمادية</div>
-          <div className="overflow-x-auto">
-            <div className="grid min-w-[680px] grid-cols-10 gap-1">
-              {days.map((day, index) => (
-                <div key={day.key} className={`min-w-0 rounded-sm px-1 py-1.5 text-center ${day.key === currentDate ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>
-                  <p className="text-[10px]">ي{index + 1}</p>
-                  <p className="mt-0.5 truncate text-[10px]">{day.label}</p>
-                  {index === 8 ? <p className="mt-0.5 text-[9px]">الإطلاق</p> : null}
-                  {index === 9 ? <p className="mt-0.5 text-[9px]">النمو</p> : null}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {horusiaPhases.map((phase, index) => {
-          const progress = getPhaseProgress(phase.id, taskStates);
-          const gate = phaseGates.find((item) => item.phase_id === phase.id);
-          const endDate = phase.end === "ongoing" ? "2026-12-07" : phase.end;
-          const startIndex = Math.max(0, days.findIndex((day) => day.key === phase.start));
-          const endIndexRaw = days.findIndex((day) => day.key === endDate);
-          const endIndex = endIndexRaw < 0 ? 9 : endIndexRaw;
-          const color = phaseColors[(phase.id - 1) % phaseColors.length] ?? "bg-primary";
-
-          return (
-            <div key={phase.id} className={`grid grid-cols-[minmax(220px,0.9fr)_minmax(0,1.7fr)] gap-4 px-4 py-3 ${index > 0 ? "border-t border-border" : ""}`}>
-              <div className="min-w-0">
-                <button type="button" className="block w-full truncate text-right text-sm font-medium hover:text-primary" onClick={() => onOpenGate(phase)}>
-                  <span className="ml-2 font-mono text-xs text-muted-foreground">{String(phase.id).padStart(2, "0")}</span>
-                  {phase.name}
-                </button>
-                <p className="mt-1 truncate text-[11px] text-muted-foreground">{phase.track} · {phase.dependencies}</p>
-                <div className="mt-2 flex items-center gap-2 text-[10px] text-muted-foreground">
-                  <span>{progress.done}/{progress.total} مهام</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{gate ? gateStatusLabels[gate.status] : "بانتظار المزامنة"}</span>
-                </div>
-              </div>
-              <div className="overflow-x-auto">
-                <div className="relative grid min-w-[680px] grid-cols-10 gap-1 py-1">
-                  {days.map((day) => (
-                    <div key={day.key} className="h-7 rounded-sm bg-muted/70" />
-                  ))}
-                  <div
-                    className={`row-start-1 h-7 rounded-sm ${color} ${progress.percent === 0 ? "opacity-65" : "opacity-90"}`}
-                    style={{ gridColumn: `${startIndex + 1} / ${endIndex + 2}` }}
-                    title={`${dateLabel(new Date(`${phase.start}T00:00:00Z`))} — ${dateLabel(new Date(`${endDate}T00:00:00Z`))}`}
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-md border border-border p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <Layers3 className="size-4 text-primary" aria-hidden="true" />
-            نقاط الاعتماد
-          </div>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            كل مرحلة لها بوابة مالك. لا يمكن اعتمادها قبل اكتمال مهامها، وتظهر الاعتمادية على المرحلة السابقة في القائمة.
-          </p>
-        </div>
-        <div className="rounded-md border border-chart-4/25 bg-chart-4/10 p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <CircleAlert className="size-4" aria-hidden="true" />
-            نقطة الإطلاق
-          </div>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            تاريخ الإطلاق المحدد في الخطة هو 6 ديسمبر 2026. التغيير إلى النشر الحي يتطلب اعتماد المرحلة 14.
-          </p>
-        </div>
-      </div>
-    </div>
   );
 }
 
