@@ -43,6 +43,13 @@
       "when": 1796434911678,
       "tag": "0005_secure_workspace_manager_transfer",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796729127070,
+      "tag": "0006_workspace_member_directory_and_email_add",
+      "breakpoints": true
     }
   ]
 }

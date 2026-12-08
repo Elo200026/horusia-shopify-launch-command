@@ -1304,6 +1304,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_workspace_member_by_email: {
+        Args: {
+          p_email: string
+          p_role: Database["public"]["Enums"]["workspace_role"]
+          p_workspace_id: string
+        }
+        Returns: {
+          email: string
+          full_name: string
+          joined_at: string
+          member_id: string
+          role: Database["public"]["Enums"]["workspace_role"]
+          user_id: string
+        }[]
+      }
       has_workspace_role: {
         Args: {
           p_roles: Database["public"]["Enums"]["workspace_role"][]
@@ -1320,6 +1335,17 @@ export type Database = {
       transfer_workspace_manager: {
         Args: { p_new_manager_user_id: string; p_workspace_id: string }
         Returns: undefined
+      }
+      workspace_member_directory: {
+        Args: { p_workspace_id: string }
+        Returns: {
+          email: string
+          full_name: string
+          joined_at: string
+          member_id: string
+          role: Database["public"]["Enums"]["workspace_role"]
+          user_id: string
+        }[]
       }
     }
     Enums: {
