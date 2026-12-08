@@ -97,6 +97,8 @@ const taskStatusClasses: Record<HorusiaTaskStatus, string> = {
   blocked: "border-destructive/25 bg-destructive/10 text-destructive",
 };
 
+const phaseColors = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4"] as const;
+
 const gateStatusLabels: Record<GateStatus, string> = {
   pending: "بانتظار الاعتماد",
   approved: "معتمدة",
@@ -884,7 +886,9 @@ function OverviewView({
   onOpenGate: (phase: HorusiaPhase) => void;
 }) {
   const today = new Date().toISOString().slice(0, 10);
-  const launchDays = getLaunchDays();
+  const launchDays: Array<{ key: string }> = Array.from({ length: 10 }, (_, index) => ({
+    key: new Date(Date.UTC(2026, 10, 28 + index)).toISOString().slice(0, 10),
+  }));
   const dayIndex = launchDays.findIndex((day) => day.key === today);
   const launchDay = dayIndex < 0 ? 1 : dayIndex + 1;
   const activePhases = horusiaPhases.filter(
