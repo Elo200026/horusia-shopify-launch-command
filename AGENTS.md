@@ -33,3 +33,4 @@ use the editor.
 
 - Workspace screens use authenticated membership and RLS; keep `profiles` owner-private and resolve workspace member emails only through manager-authorized database operations, because workspace administration must not broaden personal-profile visibility.
 - Keep project schedule calculations in pure, tested utilities separate from the Gantt interface, so dependency rules remain verifiable independently of database access.
+- Keep workspace administration in its own portal and the existing HORUSIA launch dashboard at a separate route; scope client reads and writes to the selected workspace while relying on existing RLS as the tenant boundary.

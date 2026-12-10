@@ -6,8 +6,8 @@
 - [x] Persist project state in Lovable Cloud and protect owner actions with authentication.
 - [ ] Add owner approval callbacks through Telegram (blocked because the connection was declined).
 - [ ] Connect n8n workflows (blocked because the workspace connection was declined).
-- [ ] Build workspace-based access, management, categories, projects, and private member lookup.
+- [x] Build workspace-based access, management, categories, projects, and private member lookup.
 - [x] Build project Gantt/DAG editing backed by project tasks and dependencies.
 - [ ] Build project connector management and live health checks for Shopify, GitHub, and Telegram.
 - [ ] Build a multi-role advisory council with saved opinions, dated recommendations, and manager decisions.
-- [ ] Verify two-workspace isolation and the workspace, schedule, connector, and advisory flows.
+- [ ] Verify schedule, connector, and advisory flows (two-workspace isolation verified).
